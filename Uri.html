@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Higiene y Bienestar: Guía Esencial</title>
+    <style>
+        /* Variables y Estilos Generales */
+        :root {
+            --color-principal: #00BCD4; /* Azul Turquesa */
+            --color-secundario: #0097A7; /* Azul Oscuro */
+            --color-fondo: #eef7f9;
+            --color-texto: #444;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+        }
+
+        header {
+            background-color: var(--color-principal);
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.8em;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            background-color: var(--color-secundario);
+            text-align: center;
+            padding: 12px 0;
+            position: sticky; /* Fija la navegación */
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            margin: 0 8px;
+            display: inline-block;
+            transition: background-color 0.3s, transform 0.2s;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            background-color: #00ACC1;
+            transform: translateY(-2px);
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        /* --- Estilos de Acordeón (COLLAPSIBLE) --- */
+        .collapsible-header {
+            background-color: white;
+            color: var(--color-secundario);
+            padding: 25px 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 5px;
+            cursor: pointer;
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-size: 2em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s;
+        }
+
+        .collapsible-header:hover {
+            background-color: #f5f5f5;
+        }
+
+        .collapsible-header .icon {
+            font-size: 1.2em;
+            transition: transform 0.3s;
+        }
+
+        .content-section {
+            background-color: white;
+            padding: 0 40px; 
+            margin-bottom: 30px;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            max-height: 0; 
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
+        }
+        
+        .content-section.active {
+            max-height: 2500px; /* Suficientemente grande para todo el contenido */
+            padding: 40px;
+        }
+
+        .collapsible-header.active .icon {
+            transform: rotate(90deg); /* Flecha rota cuando está activo */
+        }
+        
+        .content-section h3 {
+            color: var(--color-principal);
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        /* --- Estilos de Lista y Párrafos --- */
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            margin-bottom: 12px;
+            line-height: 1.6;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        ul li::before {
+            content: '✓';
+            color: var(--color-secundario);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+            position: absolute;
+            left: 0;
+        }
+
+        /* --- Estilos para Imágenes --- */
+        .content-image {
+            max-width: 100%; /* Asegura que no desborde en móviles */
+            height: auto;
+            border-radius: 8px;
+            margin: 15px 0;
+            object-fit: cover; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .float-right {
+            float: right;
+            margin-left: 25px;
+            max-width: 300px; /* Tamaño ajustado para imágenes flotantes */
+        }
+
+        .float-left {
+            float: left;
+            margin-right: 25px;
+            max-width: 300px; /* Tamaño ajustado para imágenes flotantes */
+        }
+
+        /* Ajuste específico para algunas imágenes más pequeñas */
+        .float-left.small-img, .float-right.small-img {
+            max-width: 250px; 
+        }
+
+        .clearfix::after {
+            content: "";
+            clear: both;
+            display: table;
+        }
+
+        /* --- Estilos de Tablas (Plagas) --- */
+        .table-responsive {
+            overflow-x: auto; 
+            -webkit-overflow-scrolling: touch; 
+            margin-top: 20px;
+        }
+
+        .plagas-table {
+            width: 100%;
+            min-width: 850px; 
+            border-collapse: collapse;
+        }
+
+        .plagas-table th, .plagas-table td {
+            border: 1px solid #e0e0e0;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .plagas-table th {
+            background-color: #e0f7fa; 
+            color: var(--color-secundario);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        /* Estilos del Video Placeholder */
+        #lavado-manos-content .video-placeholder {
+            width: 100%;
+            max-width: 500px; /* Tamaño ajustado para el video placeholder */
+            display: block;
+            margin: 20px auto 10px auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+
+        #lavado-manos-content .video-link {
+            display: block;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 1.1em;
+            color: var(--color-principal);
+            text-decoration: underline;
+            font-weight: bold;
+        }
+        #lavado-manos-content .video-link:hover {
+            color: var(--color-secundario);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            background-color: #333;
+            color: white;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Higiene y Bienestar Integral 💧</h1>
+        <p>Guía Esencial para la salud en el hogar y en la comunidad</p>
+    </header>
+
+    <nav>
+        <a href="#que-es-content">Definición</a>
+        <a href="#aspectos-content">Claves</a>
+        <a href="#consejos-content">Consejos</a>
+        <a href="#lavado-manos-content">Manos</a>
+        <a href="#plagas-content">Plagas</a>
+        <a href="#comunitario-content">Comunitario</a>
+        <a href="#contacto-content">Contacto</a>
+    </nav>
+
+    <div class="container">
+        
+                       <button class="collapsible-header" data-target="que-es-content">
+            <span>❓ ¿Qué es la Higiene y por qué es Vital?</span>
+            <span class="icon">►</span>
+        </button>
+        <div id="que-es-content" class="content-section clearfix">
+            <img src="https://images.pexels.com/photos/1054218/pexels-photo-1054218.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Agua cristalina en un río de montaña, simbolizando pureza y origen natural" class="content-image float-right">
+            <p>La higiene no es solo una cuestión de estética, sino una piedra angular de la Salud Pública. Se define como el conjunto de hábitos que previenen enfermedades, cuidan la salud y promueven el bienestar. Un entorno limpio y un cuerpo cuidado reducen drásticamente la propagación de virus, bacterias y parásitos.</p>
+            <p>Históricamente, la comprensión de la higiene ha sido clave para el progreso de la humanidad, reduciendo drásticamente las tasas de mortalidad. Desde el desarrollo de sistemas de alcantarillado hasta la adopción del lavado de manos en la medicina, la higiene es un pilar fundamental para el desarrollo social y la prevención de pandemias.</p>
+            <h3>El Eje Personal y Ambiental</h3>
+            <p>La higiene tiene dos grandes ramas: la Higiene Personal (cuidado del cuerpo, piel y vestimenta) y la Higiene Ambiental (limpieza del entorno, gestión de residuos y control de plagas). Ambas son interdependientes; la falta de una compromete la otra.</p>
+        </div>
+
+
+        <button class="collapsible-header" data-target="aspectos-content">
+            <span>✨ Aspectos Clave de una Higiene Completa</span>
+            <span class="icon">►</span>
+        </button>
+        <div id="aspectos-content" class="content-section clearfix">
+            <img src="https://images.pexels.com/photos/5668837/pexels-photo-5668837.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Mujer lavándose el cabello con champú bajo la ducha, higiene personal" class="content-image float-left">
+            <ul>
+                <li>Higiene Personal Diaria: Incluye el baño regular, el cambio de ropa limpia y el cuidado de las uñas. Es nuestra primera línea de defensa contra microorganismos nocivos.</li>
+                <li>Higiene Dental y Bucal: Previene caries y enfermedades periodontales, impactando también en la salud cardiovascular. Es vital el uso de hilo dental y cepillado dos veces al día.</li>
+                <li>Higiene del Dormir: Mantener un descanso de 7-9 horas y ropa de cama limpia para un sistema inmunológico fuerte.</li>
+                <li>Higiene Alimentaria: Evitar la contaminación cruzada, cocinar a temperaturas seguras, y refrigerar alimentos rápidamente.</li>
+                <li>Higiene Mental: Gestión del estrés, límites saludables y momentos de relajación para mantener el equilibrio emocional.</li>
+            </ul>
+        </div>
+        
+        <button class="collapsible-header" data-target="consejos-content">
+            <span>💡 Consejos Detallados para el Día a Día</span>
+            <span class="icon">►</span>
+        </button>
+        <div id="consejos-content" class="content-section clearfix">
+            <img src="https://images.pexels.com/photos/5668783/pexels-photo-5668783.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Productos de limpieza y guantes, higiene del hogar" class="content-image float-right">
+            <h3>Entorno y Limpieza del Hogar</h3>
+            <ul>
+                <li>Desinfección Profunda: En cocina y baño, usa desinfectantes en fregaderos, inodoros y encimeras.</li>
+                <li>Gestión de Toallas: Cambia toallas de mano cada dos días para evitar bacterias y hongos por la humedad.</li>
+                <li>Ventilación Activa: Abre ventanas por 15 minutos diarios para reducir alérgenos y patógenos en el aire.</li>
+                <li>Limpieza de Dispositivos: Límpialos con toallitas desinfectantes a base de alcohol; son grandes acumuladores de gérmenes.</li>
+            </ul>
+            
+            <h3>Higiene Alimentaria en Casa</h3>
+            <img src="https://images.pexels.com/photos/5938367/pexels-photo-5938367.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Chef lavando verduras frescas en una cocina profesional" class="content-image float-left small-img">
+            <ul>
+                <li>Tablas de Cortar Separadas: Usa una tabla para carnes crudas y otra para frutas y verduras para evitar la contaminación cruzada.</li>
+                <li>Refrigeración Rápida: Guarda los alimentos perecederos en el refrigerador lo antes posible después de comprarlos.</li>
+                <li>Lavado de Frutas y Verduras: Lávalas bajo agua corriente, incluso si vas a pelarlas.</li>
+            </ul>
+        </div>
+
+        <button class="collapsible-header" data-target="lavado-manos-content">
+            <span>🖐️ Lavado de Manos: Técnica Esencial</span>
+            <span class="icon">►</span>
+        </button>
+        <div id="lavado-manos-content" class="content-section">
+            <p>El lavado de manos es la medida de higiene más efectiva para prevenir enfermedades. Haz clic en la imagen o el enlace para ver un video instructivo con la técnica correcta.</p>
+            
+            <a href="https://www.youtube.com/watch?v=gJ4E-yV2Qio" target="_blank" rel="noopener noreferrer">
+                <img src="https://images.pexels.com/photos/3951901/pexels-photo-3951901.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Persona frotándose las manos vigorosamente con jabón en un lavabo" class="video-placeholder">
+            </a>
+            <a href="https://www.youtube.com/watch?v=gJ4E-yV2Qio" target="_blank" rel="noopener noreferrer" class="video-link">Ver video de la técnica de lavado de manos en YouTube</a>
+
+            <h3>Recordatorio de la Técnica:</h3>
+            <ul>
+                <li>Mójate las manos y aplica suficiente jabón.</li>
+                <li>Frota las palmas entre sí, luego el dorso de una mano con la palma de la otra, entrelazando los dedos.</li>
+                <li>No olvides el pulgar, las uñas y las muñecas.</li>
+                <li>El proceso debe durar al menos **20 segundos**.</li>
+                <li>Enjuaga y seca bien.</li>
+            </ul>
+        </div>
+
+        <button class="collapsible-header" data-target="plagas-content">
+            <span>🐜 Control de Plagas: Prevención y Solución</span>
+            <span class="icon">►</span>
+        </button>
+        <div id="plagas-content" class="content-section clearfix">
+            <img src="https://images.pexels.com/photos/8940428/pexels-photo-8940428.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Primer plano de una cucaracha en una superficie, mostrando la presencia de plagas" class="content-image float-left">
+            <p>El control de plagas es una extensión crítica de la higiene ambiental. La presencia de plagas no solo es molesta, sino que representa un alto riesgo sanitario al ser vectores de diversas enfermedades.</p>
+            <div class="table-responsive">
+                <table class="plagas-table">
+                    <thead>
+                        <tr>
+                            <th>Plaga</th>
+                            <th>Riesgo Sanitario</th>
+                            <th>Señales de Presencia</th>
+                            <th>Tratamiento y Prevención</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Cucarachas</td>
+                            <td>Transmiten bacterias (Salmonella, E. coli), virus y pueden agravar el asma.</td>
+                            <td>Olor aceitoso, excrementos pequeños (como café molido) y envoltorios de huevos (ootecas).</td>
+                            <td>Eliminar humedad y comida. Sellado de grietas. Uso de cebos de gel insecticidas de acción lenta.</td>
+                        </tr>
+                        <tr>
+                            <td>Roedores</td>
+                            <td>Transmisores de Hantavirus, Leptospirosis y Salmonelosis. Contaminan alimentos y estructuras.</td>
+                            <td>Sonidos nocturnos, excrementos en forma de cápsula y marcas de mordiscos.</td>
+                            <td>Bloquear entradas (&gt; 6 mm). Trampas de captura. Cebos anticoagulantes (con precaución).</td>
+                        </tr>
+                        <tr>
+                            <td>Mosquitos</td>
+                            <td>Transmisores de Dengue, Zika, Chikungunya, Malaria.</td>
+                            <td>Zumbido, picaduras y larvas visibles en agua estancada.</td>
+                            <td>Eliminar focos de agua estancada. Uso de repelentes y mosquiteros en puertas y ventanas.</td>
+                        </tr>
+                        <tr>
+                            <td>Chinches de Cama</td>
+                            <td>Picaduras molestas que causan irritación y comezón intensa.</td>
+                            <td>Manchas de sangre pequeñas en sábanas, picaduras en fila o agrupadas en la piel.</td>
+                            <td>Limpieza a vapor, aspirado profundo y fundas anti-ácaros. **Fumigación especializada esencial.**</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <button class="collapsible-header" data-target="comunitario-content">
+            <span>🌍 Nuestro Rol en la Higiene Colectiva</span>
+            <span class="icon">►</span>
+        </button>
+        <div id="comunitario-content" class="content-section">
+            <img src="https://images.pexels.com/photos/208583/pexels-photo-208583.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Río con agua limpia fluyendo sobre rocas, simbolizando pureza ambiental" class="content-image float-right">
+            <p>La higiene es responsabilidad de todos. Ayudar a mantener la limpieza del entorno es un acto de solidaridad y salud pública.</p>
+            <ul>
+                <li>Denuncia Fugas y Basura: Reporta fugas de agua y acumulación de basura en espacios públicos para prevenir focos de infección.</li>
+                <li>Educación Activa: Enseña a los niños las técnicas correctas de higiene y promueve estos hábitos en tu círculo social.</li>
+                <li>Uso Correcto de Contenedores: Asegúrate de que las bolsas de basura estén bien cerradas y que los contenedores públicos no rebosen.</li>
+                <li>Participación: Colabora en iniciativas comunitarias para mantener parques y calles limpios.</li>
+            </ul>
+        </div>
+
+                <button class="collapsible-header" data-target="contacto-content">
+            <span>📞 Asistente IA y Contacto</span>
+            <span class="icon">►</span>
+        </button>
+        <div id="contacto-content" class="content-section">
+            <div class="contact-info">
+                <h3>Detalles de Contacto (Administrativo)</h3>
+                <p><strong>Teléfono:</strong> +52 55 1234 5678</p>
+                <p><strong>Email:</strong> info@higieneintegral.org</p>
+                <p><strong>Dirección Ficticia:</strong> Av. de la Salud #123, Col. Bienestar, Ciudad de México, CP 01000.</p>
+                <p><strong>Horario de Atención:</strong> Lunes a Viernes de 9:00 AM a 5:00 PM</p>
+            </div>
+            
+            <hr style="margin: 30px 0; border: 0; border-top: 1px solid #eee;">
+            
+            <h3>🤖 Asistente Virtual sobre Plagas (Impulsado por IA)</h3>
+            <p>Usa nuestro asistente inteligente para resolver dudas inmediatas sobre prevención, identificación y tratamientos de plagas específicos en tu municipio. **¡Pregúntale lo que necesites sobre cucarachas, roedores, mosquitos, etc.!**</p>
+            
+            <div class="ai-chat-container">
+                <iframe src="https://www.stack-ai.com/chat/68e9b1ee4770b0bfd865d5ae-2ptMfizJi99CF2NnoSxxov"></iframe>
+            </div>
+            
+        </div>
+
+            
+            <h3>Envíanos un Mensaje</h3>
+            <p>¿Tienes preguntas o necesitas asesoría sobre higiene? ¡No dudes en contactarnos\! Estamos aquí para ayudarte a construir un entorno más saludable.</p>
+            <form class="contact-form" action="#" method="POST">
+                <label for="nombre">Nombre Completo</label>
+                <input type="text" id="nombre" name="nombre" required>
+
+                <label for="email">Correo Electrónico</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="asunto">Asunto</label>
+                <input type="text" id="asunto" name="asunto" required>
+
+                <label for="mensaje">Mensaje / Consulta</label>
+                <textarea id="mensaje" name="mensaje" required></textarea>
+
+                <button type="submit">Enviar Consulta</button>
+            </form>
+        </div>
+        
+    </div>
+
+        <footer>
+        <p>&copy; 2025 Higiene y Bienestar Integral | Cuidado para ti, cuidado para todos. | <a href="#top" style="color: white; text-decoration: underline;">Volver arriba</a></p>
+    </footer>
+
+    <script>
+        // Función centralizada para manejar la lógica de apertura y cierre de la sección
+        function toggleSection(targetId, forceOpen = false) {
+            const content = document.getElementById(targetId);
+            const header = document.querySelector(`.collapsible-header[data-target="${targetId}"]`);
+            
+            if (!content || !header) return; 
+
+            // 1. Cerrar todas las demás secciones (efecto acordeón)
+            document.querySelectorAll('.content-section.active').forEach(item => {
+                if (item.id !== targetId) {
+                    item.classList.remove('active');
+                }
+            });
+            document.querySelectorAll('.collapsible-header.active').forEach(h => {
+                if (h !== header) {
+                    h.classList.remove('active');
+                }
+            });
+
+            // 2. Abrir/Cerrar la sección objetivo
+            if (forceOpen || !content.classList.contains('active')) {
+                content.classList.add('active');
+                header.classList.add('active');
+            } else {
+                content.classList.remove('active');
+                header.classList.remove('active');
+            }
+        }
+
+        // ----------------- Inicialización de Eventos -----------------
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const collapsibleHeaders = document.querySelectorAll('.collapsible-header');
+            const navLinks = document.querySelectorAll('nav a');
+
+            // 1. Evento para los botones de Acordeón
+            collapsibleHeaders.forEach(header => {
+                header.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    // Al hacer clic en el botón, solo alterna el estado
+                    toggleSection(targetId); 
+                });
+            });
+
+            // 2. Evento para los enlaces de la barra de Navegación (solución al problema de desplazamiento)
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const hash = this.getAttribute('href');
+                    if (hash.startsWith('#')) {
+                        // Previene el comportamiento de salto inmediato del navegador
+                        e.preventDefault(); 
+                        
+                        const targetId = hash.substring(1);
+                        const targetElement = document.getElementById(targetId);
+                        
+                        if (targetElement) {
+                            // 2a. Forzar la apertura de la sección
+                            toggleSection(targetId, true); 
+
+                            // 2b. Esperar un poco (el tiempo de la transición CSS) para que el acordeón se abra, 
+                            // y luego realizar el desplazamiento suave.
+                            setTimeout(() => {
+                                targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            }, 500); // 500ms es el tiempo de la animación CSS de max-height
+                        }
+                    }
+                });
+            });
+
+            // 3. Manejar el caso si la página se carga con un hash en la URL (al cargar desde otro sitio)
+            if (window.location.hash) {
+                const targetId = window.location.hash.substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    toggleSection(targetId, true);
+                    // Desplazamiento inmediato al cargar la página
+                    targetElement.scrollIntoView({ behavior: 'auto', block: 'start' });
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
